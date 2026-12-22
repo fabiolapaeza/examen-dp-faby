@@ -2,13 +2,13 @@
     'use strict'
 
     // Validaciones
-    $('#age').on('input', function () { 
+    $('#stock').on('input', function () { 
         this.value = this.value.replace(/[^0-9]/g,'');
         if (Number(this.value) === 0) {
             this.value = null;
         }
     });
-    $('#name').bind('keypress', function (event) { 
+    $('#nombre').bind('keypress', function (event) { 
         var regex = new RegExp("^[a-zA-Z ]+$");
         var key = String.fromCharCode(!event.charCode ? event.which : event.charCode);
         if (!regex.test(key)) {

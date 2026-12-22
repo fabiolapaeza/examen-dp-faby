@@ -38,11 +38,20 @@ class Producto {
     function addData() {
         try {
             $db = conectaDB();
-            $employee = json_decode($_POST['data']);
-            $data = new Producto($employee[0], $employee[1], $employee[2], $employee[3], $employee[4]);
-            $STH = $db->prepare("exec SP_CrearProductos(:name, :address, :age, :gender, :salary);");
-            echo $STH->execute((array)$data);
-            $STH = null;
+             $sql = "EXEC dbo.SP_CrearProductos
+                @Nombre = :Nombre,
+                @Descripcion = :Descripcion,
+                @Precio = :Precio,
+                @Stock = :Stock";
+
+            $STH = $db->prepare($sql);
+
+            return $STH->execute([
+                ':Nombre' => $this->Nombre,
+                ':Descripcion' => $this->Descripcion,
+                ':Precio' => $this->Precio,
+                ':Stock' => $this->Stock
+            ]);
         } catch (PDOException $err) {
             header('HTTP/1.0 500 Error interno del servidor');
             // Return error message
@@ -51,7 +60,32 @@ class Producto {
        
     }
 
-    
+    function updateData() {
+        try {
+            $db = conectaDB();
+             $sql = "EXEC dbo.SP_ModificarProducto
+                @Nombre = :Nombre,
+                @Descripcion = :Descripcion,
+                @Precio = :Precio,
+                @Stock = :Stock
+                @Id = : Id";
+
+            $STH = $db->prepare($sql);
+
+            return $STH->execute([
+                ':Nombre' => $this->Nombre,
+                ':Descripcion' => $this->Descripcion,
+                ':Precio' => $this->Precio,
+                ':Stock' => $this->Stock,
+                ':Id' => $this->Id
+            ]);
+        } catch (PDOException $err) {
+            header('HTTP/1.0 500 Error interno del servidor');
+            // Return error message
+            die(json_encode(array('error' => 'PDO fel '.$err->getMessage())));
+        }
+       
+    }
 
 }
 ?>

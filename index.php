@@ -18,6 +18,8 @@
 </head>
 <body>
     <div class="container mt-5">
+                                <input type="text" class="form-control" id="Id" value="" hidden>
+
         <form class="row g-3 needs-validation border p-4 rounded" novalidate id="form">
             <div class="alert alert-warning" id="alert-warning">
                 <strong>¡Advertencia!</strong> Debes seleccionar un registro de la tabla.
@@ -29,30 +31,30 @@
                 <h4>Formulario</h4>
             </div>
             <div class="col-md-3">
-                <label for="name" class="form-label">Nombre</label>
-                <input type="text" class="form-control" id="name" value="" name="name" maxlength="100" required>
+                <label for="Nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="Nombre" value="" name="Nombre" maxlength="100" required>
                 <div class="invalid-feedback">
                     Campo requerido.
                 </div>
             </div>
             <div class="col-md-4">
-                <label for="address" class="form-label">Descripcion</label>
-                <input type="text" class="form-control" id="address" value="" name="address" maxlength="255" required>
+                <label for="Descripcion" class="form-label">Descripcion</label>
+                <input type="text" class="form-control" id="Descripcion" value="" name="Descripcion" maxlength="255" required>
                 <div class="invalid-feedback">
                     Campo requerido.
                 </div>
             </div>
             <div class="col-md-3">
-                <label for="age" class="form-label">Stock</label>
-                <input type="text" class="form-control" id="age" value="" name="age" maxlength="3" required>
+                <label for="Stock" class="form-label">Stock</label>
+                <input type="text" class="form-control" id="Stock" value="" name="Stock" maxlength="3" required>
                 <div class="invalid-feedback">
                     Campo requerido.
                 </div>
             </div>
 
             <div class="col-md-2">
-                <label for="precio" class="form-label">Precio</label>
-                <input type="text" class="form-control" id="precio" name="precio" required>
+                <label for="Precio" class="form-label">Precio</label>
+                <input type="text" class="form-control" id="Precio" name="Precio" required>
                 <div class="invalid-feedback">
                     Campo requerido.
                 </div>
@@ -74,9 +76,7 @@
         </form>
    
         <div id="table-button">
-            <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-2 mt-5">
-                <button class="btn btn-success" type="button" onclick="getExcel()">Guardar Excel</button>
-            </div>
+            
             <table class="table table-bordered table-hover mt-5" id="table-1">
                 <thead class="table-dark">
                     <tr>

@@ -12,10 +12,12 @@ let form = document.querySelectorAll('.needs-validation')[0];
     // Guarda en una variable el registro seleccionado y llena los datos en el formulario
     $(document).on('click','#table-1 > tbody > tr', function() {
         const id = $(this).find("td:nth-child(1)").text();
-        producto = data.find(d => d.id_producto === id)
+        producto = data.find(d => d.Id == id)
+
         for (const key in producto) {
             if (Object.hasOwnProperty.call(producto, key)) {
                 const element = producto[key];
+                console.log(key, element)
                 $(`#${key}`).val(element);
             }
         }
@@ -55,9 +57,10 @@ function displayData() {
     }
     let arr = $('#form').serializeArray();
     const datos = arr.map(data => data.value);
+    console.log(datos)
     $.ajax({
         type: "POST",
-        url: '/ejerciciopb/api/addData.php',
+        url: '/examen-dp-faby/controllers/ProductoController.php',
         dataType: "json",
         data: {
             'data': JSON.stringify(datos)
@@ -77,14 +80,18 @@ function displayData() {
  function updateData() {
     let arr = $('#form').serializeArray();
     const datos = arr.map(data => data.value);
-    datos.push(producto.id_producto);
-    if (!producto.id_producto) {
+    console.log($('#Id').val())
+    
+    if (!$('#Id').val()) {
         $('#alert-warning').show();
         return;
     }
+    datos.push($('#Id').val());
+    console.log(datos)
+
     $.ajax({
-        type: "POST",
-        url: '/ejerciciopb/api/updateData.php',
+        type: "PUT",
+        url: '/examen-dp-faby/controllers/ProductoController.php',
         dataType: "json",
         data: {
             'data': JSON.stringify(datos)
@@ -107,7 +114,7 @@ function displayData() {
         url: '/ejerciciopb/api/deleteData.php',
         dataType: "json",
         data: {
-            'id_producto': producto.id_producto
+            'id': producto.id
         }
     }).done((html) => {
         displayData();
@@ -132,6 +139,8 @@ function generateRows(datos) {
             <td class="text-capitalize">$ ${element.Precio}</td>
         `;
     });
+
+    $('#table-1').show();
 }
 
 // Limpia el formulario
@@ -139,10 +148,10 @@ function clearForm() {
     $('#alert-warning').hide();
     $('#alert-error').hide();
     producto = {
-        name: '',
-        descripcion: '',
-        stock: '',
-        precio: ''
+        Nombre: '',
+        Descripcion: '',
+        Stock: '',
+        Precio: ''
     }
     for (const key in producto) {
         if (Object.hasOwnProperty.call(producto, key)) {
@@ -155,25 +164,9 @@ function clearForm() {
 
 // Metodo que verifica si esta seleccionado un registro
 function canDelete() {
-    if (!producto.id_producto) {
+    if (!producto.id) {
         $('#alert-warning').show();
         return;
     }
     $('#modal').modal('show');
-}
-
-function getExcel() {
-    const page = 'api/getExcel.php';
-    $.ajax({
-        url: page,
-        type: 'POST',
-        data: {
-            export: true
-        }
-    }).done(() => {
-        window.location = page;
-    }).fail((error) => {
-        console.error(error);
-        $('#alert-error').show();
-    });
 }
