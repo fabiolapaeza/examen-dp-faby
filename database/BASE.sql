@@ -136,3 +136,12 @@ BEGIN
 END
 GO
 
+INSERT INTO Productos (Nombre, Descripcion, Precio, Stock) VALUES
+
+('tenis', 'marca nike', 500.30, 100),
+('sandaliras', 'para dama', 25.36, 800),
+('zapato', 'casual', 499, 200),
+('calcetines', 'blancos', 60, 500),
+('botas', 'americanas', 788, 20)
+
+
