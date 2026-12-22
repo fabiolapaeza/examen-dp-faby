@@ -2,13 +2,13 @@
     // Función de conexión a sql
     function conectaDb() {
 
-        $host = 'localhost';
-        $dbname = 'ejerciciodb';
-        $user = 'root';
-        $pass = '';
+        $host = 'localhost\\SQLEXPRESS';
+        $dbname = 'InventarioExamen';
+        $user = null;
+        $pass = null;
 
         try {
-            $pdo = new PDO('mysql:host='.$host.';dbname='.$dbname, $user, $pass);
+            $pdo = new PDO('sqlsrv:Server='.$host.';Database='.$dbname.';Encrypt=true;TrustServerCertificate=true', $user, $pass);
             $pdo->setAttribute( PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION );
             return $pdo;
         } catch (PDOException $e) {
