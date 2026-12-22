@@ -67,8 +67,8 @@ class Producto {
                 @Nombre = :Nombre,
                 @Descripcion = :Descripcion,
                 @Precio = :Precio,
-                @Stock = :Stock
-                @Id = : Id";
+                @Stock = :Stock,
+                @Id = :Id";
 
             $STH = $db->prepare($sql);
 
@@ -87,5 +87,22 @@ class Producto {
        
     }
 
+    function deleteData() {
+        try {
+            $db = conectaDB();
+            $sql = "EXEC dbo.SP_EliminaProducto @Id = :Id";
+
+            $STH = $db->prepare($sql);
+
+            return $STH->execute([
+                ':Id' => $this->Id
+            ]);
+        } catch (PDOException $err) {
+            header('HTTP/1.0 500 Error interno del servidor');
+            // Return error message
+            die(json_encode(array('error' => 'PDO fel '.$err->getMessage())));
+        }
+       
+    }
 }
 ?>

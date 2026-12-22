@@ -79,3 +79,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
         ]);
     }
 }
+
+
+if ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
+
+    try {
+        $data = file_get_contents('php://input');
+        parse_str($data, $params);
+        $id = $params['id'];
+        $nProducto = new Producto(
+                $id
+            );
+        $productos = $nProducto->deleteData();
+
+        header('Content-Type: application/json; charset=utf-8');
+
+        echo json_encode($producto);
+
+    } catch (PDOException $e) {
+
+        http_response_code(500);
+
+        echo json_encode([
+            'error' => $e->getMessage()
+        ]);
+    }
+}

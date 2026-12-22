@@ -44,6 +44,13 @@
                     Campo requerido.
                 </div>
             </div>
+            <div class="col-md-2">
+                <label for="Precio" class="form-label">Precio</label>
+                <input type="text" class="form-control" id="Precio" name="Precio" required>
+                <div class="invalid-feedback">
+                    Campo requerido.
+                </div>
+            </div>
             <div class="col-md-3">
                 <label for="Stock" class="form-label">Stock</label>
                 <input type="text" class="form-control" id="Stock" value="" name="Stock" maxlength="3" required>
@@ -52,13 +59,6 @@
                 </div>
             </div>
 
-            <div class="col-md-2">
-                <label for="Precio" class="form-label">Precio</label>
-                <input type="text" class="form-control" id="Precio" name="Precio" required>
-                <div class="invalid-feedback">
-                    Campo requerido.
-                </div>
-            </div>
 
             <div class="col-md-12 mt-5">
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-2">
@@ -83,8 +83,8 @@
                         <th scope="col" class="id">ID</th>
                         <th scope="col">Nombre</th>
                         <th scope="col">Descripcion</th>
-                        <th scope="col">Stock</th>
                         <th scope="col">Precio</th>
+                        <th scope="col">Stock</th>
                     </tr>
                 </thead>
                 <tbody>

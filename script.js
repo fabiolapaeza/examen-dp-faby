@@ -41,6 +41,7 @@ function displayData() {
         // let rows = JSON.parse(html);
         console.log(html)
         generateRows(html);
+         $('#table-button').show()
     }).fail(() => {
         console.error(error);
         $('#alert-error').show();
@@ -109,12 +110,13 @@ function displayData() {
  * Método que elimina un registro
  */
  function deleteData() {
+    console.log(producto)
     $.ajax({
-        type: "GET",
-        url: '/ejerciciopb/api/deleteData.php',
+        type: "DELETE",
+        url: '/examen-dp-faby/controllers/ProductoController.php',
         dataType: "json",
         data: {
-            'id': producto.id
+            'id': producto.Id
         }
     }).done((html) => {
         displayData();
@@ -135,12 +137,12 @@ function generateRows(datos) {
             <td class="text-capitalize id">${element.Id}</td>
             <td class="text-capitalize">${element.Nombre}</td>
             <td class="text-capitalize">${element.Descripcion}</td>
-            <td class="text-capitalize">${element.Stock}</td>
             <td class="text-capitalize">$ ${element.Precio}</td>
+            <td class="text-capitalize">${element.Stock}</td>
         `;
     });
 
-    $('#table-1').show();
+   
 }
 
 // Limpia el formulario
@@ -164,7 +166,7 @@ function clearForm() {
 
 // Metodo que verifica si esta seleccionado un registro
 function canDelete() {
-    if (!producto.id) {
+    if (!producto.Id) {
         $('#alert-warning').show();
         return;
     }
